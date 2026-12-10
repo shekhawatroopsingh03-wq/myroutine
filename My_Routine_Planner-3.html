@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<link rel="manifest" href="manifest.webmanifest">
+<title>My Routine — Digital Planner</title>
+<style>
+:root{--ink:#51465a;--muted:#95899a;--pink:#f5dce7;--rose:#d995b2;--lav:#e9e3f8;--blue:#dfeefa;--mint:#e1f0e5;--yellow:#fff0cf;--paper:#fffdfb;--line:#eee5eb}
+*{box-sizing:border-box}body{margin:0;background:#fbf8fb;color:var(--ink);font:14px/1.5 "Trebuchet MS",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #bd82a0;outline-offset:2px}
+.app{max-width:1250px;margin:auto;min-height:100vh;display:grid;grid-template-columns:220px 1fr;background:#fbf8fb}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 15px;display:flex;flex-direction:column;gap:18px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.8px}.logo span{color:#cb83a3}.sub{font-size:11px;color:var(--muted)}
+.profile{background:linear-gradient(135deg,#fff0f5,#f1edfb);padding:14px;border-radius:17px}.avatar{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:21px}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:#786d7d}.nav button.active{background:#fbeaf1;color:#a85f80;font-weight:800}
+.side-bottom{margin-top:auto}.main{padding:24px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.greeting{font-size:25px;font-weight:900;letter-spacing:-.7px}.date{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:12px;padding:9px 13px;background:#f6e7ef}.btn.primary{background:#d995b2;color:#fff;font-weight:800}.btn.ghost{background:#fff;border:1px solid var(--line)}
+.grid{display:grid;gap:14px}.overview{grid-template-columns:1.5fr 1fr 1fr 1fr}.two{grid-template-columns:1.2fr .8fr}.three{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0;box-shadow:0 4px 18px #6d4b5c08}
+.card.pink{background:linear-gradient(135deg,#fff0f5,#fce8f0)}.card.lav{background:linear-gradient(135deg,#f4f0ff,#eae4fa)}.card.mint{background:linear-gradient(135deg,#f0faf2,#e1f0e5)}.card.yellow{background:linear-gradient(135deg,#fff9e9,#fff0cf)}
+.card h3{margin:0 0 10px;font-size:15px}.muted{color:var(--muted);font-size:12px}.big{font-size:25px;font-weight:900}.section-title{display:flex;align-items:center;justify-content:space-between;margin:23px 0 11px}.section-title h2{font-size:17px;margin:0}.pill{font-size:11px;border:0;border-radius:30px;padding:5px 10px;background:#f5edf2}
+.progress{height:8px;background:#f0eaf0;border-radius:10px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:#d995b2;border-radius:10px}
+.listrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f2edf1}.listrow:last-child{border:0}.grow{flex:1;min-width:0}.listrow input[type=checkbox]{accent-color:#cb83a3;width:17px;height:17px}
+input,textarea,select{background:#fff;border:1px solid #ebdfe8;border-radius:10px;padding:9px;min-width:0}textarea{resize:vertical}
+.form{display:flex;gap:8px;margin:9px 0}.form>*{min-width:0}.form input{flex:1}
+.page{display:none}.page.active{display:block}
+.hero{border-radius:21px;padding:22px;background:linear-gradient(115deg,#fff0f5,#f0eafb,#eaf5ed);position:relative;overflow:hidden}.hero:after{content:"✿";position:absolute;right:22px;bottom:-24px;font-size:115px;color:#fff9;transform:rotate(-12deg)}
+.hero h1{margin:0;font-size:26px}.hero p{margin:4px 0;color:#85778a}
+.template{border-radius:16px;padding:14px;min-height:135px;position:relative;overflow:hidden;border:1px solid #fff}
+.template.p1{background:#fff0f5}.template.p2{background:#efebfc}.template.p3{background:#eaf4ed}.template.p4{background:#fff4dc}
+.note-paper{background:#fffdf7;border:1px solid #f1e6d8;border-radius:15px;padding:15px;min-height:250px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.toolbar button{border:1px solid var(--line);background:white;border-radius:8px;padding:6px 9px}
+#editor{min-height:220px;outline:none;line-height:1.8}#editor:empty:before{content:"Start writing your thoughts here...";color:#b6aab7}
+.stickers{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.stickers button{border:0;background:#fff4f8;border-radius:10px;padding:7px;font-size:19px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calendar div{padding:10px 2px;background:#fff;border-radius:10px;min-height:48px;border:1px solid #f1eaf0}.calendar .dayname{background:transparent;border:0;min-height:20px;color:#a195a4;font-size:11px}.calendar .today{background:#fbe7ef;border-color:#e7b9ce;font-weight:900}.calendar .has-event:after{content:"•";display:block;color:#c77c9d;font-size:17px;line-height:8px}
+.timer{font-size:54px;font-weight:900;text-align:center;color:#a86b8a;margin:20px 0;font-variant-numeric:tabular-nums}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:9px}.profile,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;text-align:center;padding:9px}.main{padding:15px}.overview{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.greeting{font-size:21px}.top{align-items:flex-start}.overview,.three{grid-template-columns:1fr 1fr}.top-actions .btn.ghost{display:none}.calendar div{padding:8px 1px;min-height:39px;font-size:12px}}
+</style>
+</head>
+<body><div class="app">
+<aside class="sidebar">
+ <div><div class="logo">my<span>routine</span> 🌷</div><div class="sub">YOUR LITTLE SPACE ♡</div></div>
+ <div class="profile"><div class="avatar">🧸</div><b style="display:block;margin-top:8px">My happy space</b><span class="muted">Plan gently. Grow daily.</span></div>
+ <nav class="nav">
+  <button class="active" data-page="today">🏡 &nbsp; Today</button><button data-page="planner">🗓️ &nbsp; Planner</button><button data-page="tasks">☑️ &nbsp; To-do list</button><button data-page="habits">🌱 &nbsp; Habit tracker</button><button data-page="notes">📔 &nbsp; Notes & notebooks</button><button data-page="calendar">📆 &nbsp; Calendar</button><button data-page="study">📚 &nbsp; Study room</button><button data-page="insights">✨ &nbsp; Weekly review</button>
+ </nav>
+ <div class="side-bottom muted">A little progress every day adds up. ♡</div>
+</aside>
+<main class="main">
+ <div class="top"><div><div class="greeting" id="greeting">Good morning! 🌸</div><div class="date" id="dateLabel"></div></div><div class="top-actions"><button class="btn ghost" id="export">↓ Backup</button><button class="btn primary" id="quickAdd">＋ Quick add</button></div></div>
+ <section class="page active" id="page-today">
+  <div class="hero"><h1>Make today lovely ✨</h1><p>One page, one day, one step at a time.</p><div class="muted" style="margin-top:18px" id="quote">You don't have to do it all. Just begin.</div></div>
+  <div class="section-title"><h2>Your little overview</h2><span class="muted">TODAY</span></div>
+  <div class="grid overview">
+   <div class="card pink"><div class="muted">Tasks completed</div><div class="big" id="statTasks">0/0</div><div class="progress"><i id="taskProgress" style="width:0%"></i></div></div>
+   <div class="card lav"><div class="muted">Habits checked</div><div class="big" id="statHabits">0/0</div><span>🌱 Keep growing</span></div>
+   <div class="card mint"><div class="muted">Water glasses</div><div class="big" id="statWater">0/8</div><button class="pill" id="waterPlus">＋ Add glass</button></div>
+   <div class="card yellow"><div class="muted">Current streak</div><div class="big" id="statStreak">0 🔥</div><span class="muted">Keep showing up</span></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="card"><h3>☀️ Today's schedule <button class="pill" id="addEventToday">＋ Add</button></h3><div id="todaySchedule"></div></div>
+   <div class="card"><h3>💗 Mood check-in</h3><div class="muted">How are you feeling today?</div><div class="stickers" id="moodChoices"><button>😊</button><button>😌</button><button>🥰</button><button>😴</button><button>😟</button></div><p class="muted" id="moodSaved">Choose a mood for today.</p><h3 style="margin-top:18px">☑️ Top tasks</h3><div id="topTasks"></div></div>
+  </div>
+ </section>
+ <section class="page" id="page-planner">
+  <div class="hero"><h1>My daily planner 🌷</h1><p>Plan your day with a little breathing room.</p></div>
+  <div class="section-title"><h2>Daily timetable</h2><button class="btn primary" id="addPlannerEvent">＋ Add event</button></div>
+  <div class="card"><div id="plannerEvents"></div></div>
+  <div class="section-title"><h2>Planner notes</h2></div><div class="card"><textarea id="plannerNotes" rows="5" style="width:100%" placeholder="Today's priorities, ideas and reminders..."></textarea><button class="btn primary" id="savePlannerNotes" style="margin-top:8px">Save notes</button></div>
+  <div class="section-title"><h2>Pretty planner templates</h2></div><div class="grid three"><div class="template p1"><b>♡ Daily focus</b><p class="muted">3 important things</p>🌸 ✨</div><div class="template p2"><b>✿ Study planner</b><p class="muted">Subjects & sessions</p>📚 🦋</div><div class="template p3"><b>☁️ Self-care</b><p class="muted">Small things for me</p>🌿 🧸</div></div>
+ </section>
+ <section class="page" id="page-tasks">
+  <div class="hero"><h1>To-do list ☑️</h1><p>Little checkmarks, big satisfaction.</p></div>
+  <div class="form"><input id="newTask" placeholder="Write a task..."><select id="taskType"><option>Study</option><option>Personal</option><option>Health</option><option>Other</option></select><button class="btn primary" id="addTask">Add</button></div>
+  <div class="card"><div id="taskList"></div></div>
+ </section>
+ <section class="page" id="page-habits">
+  <div class="hero"><h1>Growing little by little 🌱</h1><p>Habits are tiny promises you make to yourself.</p></div>
+  <div class="card" style="margin-top:14px"><h3>Today's habits</h3><div class="progress"><i id="habitProgress" style="width:0%"></i></div><div id="habitList"></div><div class="form"><input id="newHabit" placeholder="Add a habit..."><button class="btn primary" id="addHabit">＋</button></div></div>
+  <div class="card" style="margin-top:14px"><h3>💧 Water tracker</h3><p class="muted">Track your water breaks gently.</p><div class="big" id="waterBig">0 / 8 glasses</div><div class="stickers" id="waterDots"></div><button class="btn" id="waterReset">Reset today's count</button></div>
+ </section>
+ <section class="page" id="page-notes">
+  <div class="hero"><h1>My notebooks 📔</h1><p>A cosy corner for thoughts, ideas and memories.</p></div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="card"><h3>Notebooks</h3><div id="notebookList"></div><div class="form"><input id="newNotebook" placeholder="New notebook name"><button class="btn primary" id="addNotebook">＋</button></div></div>
+   <div class="card"><h3 id="noteHeading">New note ✍️</h3><input id="noteTitle" placeholder="Give your note a title" style="width:100%;margin-bottom:8px"><div class="toolbar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="insertUnorderedList">• List</button><select id="fontChoice"><option value="Trebuchet MS">Cute sans</option><option value="Georgia">Serif</option><option value="cursive">Handwritten</option><option value="Arial">Simple</option></select><input type="color" id="fontColor" value="#51465a" title="Font colour" style="width:42px;padding:3px"></div><div class="note-paper"><div id="editor" contenteditable="true"></div></div><div class="stickers"><button data-sticker="🌷">🌷</button><button data-sticker="🦋">🦋</button><button data-sticker="✨">✨</button><button data-sticker="🧸">🧸</button><button data-sticker="💗">💗</button><button data-sticker="☁️">☁️</button></div><button class="btn primary" id="saveNote" style="margin-top:10px">Save note</button><button class="btn ghost" id="newNote" style="margin-top:10px">New note</button></div>
+  </div>
+  <div class="section-title"><h2>Saved notes</h2></div><div class="card" id="savedNotes"></div>
+ </section>
+ <section class="page" id="page-calendar">
+  <div class="hero"><h1>Calendar & events 📆</h1><p>Keep special days and plans in one place.</p></div>
+  <div class="card" style="margin-top:14px"><div class="section-title" style="margin-top:0"><button class="pill" id="prevMonth">←</button><h2 id="monthTitle"></h2><button class="pill" id="nextMonth">→</button></div><div class="calendar" id="calendarGrid"></div></div>
+  <div class="section-title"><h2>Events for selected date</h2><button class="btn primary" id="addCalendarEvent">＋ Add event</button></div><div class="card" id="calendarEvents"></div>
+ </section>
+ <section class="page" id="page-study">
+  <div class="hero"><h1>Study room 📚</h1><p>Focus on one thing at a time.</p></div>
+  <div class="grid two" style="margin-top:14px"><div class="card lav" style="text-align:center"><span class="pill">POMODORO TIMER</span><div class="timer" id="timer">25:00</div><button class="btn primary" id="timerToggle">▶ Start</button> <button class="btn" id="timerReset">↺ Reset</button><div class="stickers" style="justify-content:center"><button class="mode" data-min="25">Focus 25m</button><button class="mode" data-min="5">Break 5m</button><button class="mode" data-min="15">Long 15m</button></div><p class="muted">Completed focus sessions today: <b id="sessions">0</b></p></div><div class="card"><h3>Study notes</h3><textarea id="studyNotes" rows="10" style="width:100%" placeholder="Subjects, chapters and things to revise..."></textarea><button class="btn primary" id="saveStudy">Save study notes</button></div></div>
+ </section>
+ <section class="page" id="page-insights">
+  <div class="hero"><h1>Your weekly little wins ✨</h1><p>Progress, not perfection.</p></div><div class="card" style="margin-top:14px"><h3>Activity this week</h3><div id="weeklyChart" style="height:170px;display:flex;align-items:end;gap:10px"></div><p class="muted">Based on the check-ins recorded in this planner.</p></div><div class="grid three" style="margin-top:14px"><div class="card pink"><span class="muted">Tasks done today</span><div class="big" id="weekTasks">0</div></div><div class="card lav"><span class="muted">Habits done today</span><div class="big" id="weekHabits">0</div></div><div class="card mint"><span class="muted">Focus sessions</span><div class="big" id="weekSessions">0</div></div></div>
+ </section>
+</main></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='myRoutineNotebookPlannerV2',today=()=>new Date().toLocaleDateString('en-CA'),day=today();
+let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+Object.assign(d,{tasks:d.tasks||[],habits:d.habits||['Morning routine','Study session','Read','Stretch or move','Tidy my space'],checks:d.checks||{},schedule:d.schedule||[{time:'05:30',name:'Wake up & get ready'},{time:'07:00',name:'School'},{time:'14:00',name:'Lunch & rest'},{time:'16:00',name:'Study time'},{time:'19:00',name:'Personal time'},{time:'21:30',name:'Sleep'}],water:d.water||{},moods:d.moods||{},events:d.events||{},notes:d.notes||[],notebooks:d.notebooks||['School','Personal','Journal','Ideas'],selectedNotebook:d.selectedNotebook||'School',plannerNotes:d.plannerNotes||'',studyNotes:d.studyNotes||'',sessions:d.sessions||{}});
+let selectedDate=day,monthDate=new Date(),editingNote=null;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(d)),checks=()=>d.checks[day]||(d.checks[day]={}),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p))}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
+$('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+let hr=new Date().getHours();$('greeting').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+'! 🌸';
+function streak(){let n=0,x=new Date();for(let i=0;i<366;i++){let k=x.toLocaleDateString('en-CA');if(Object.values(d.checks[k]||{}).some(Boolean)||(d.taskDays&&d.taskDays[k]))n++;else if(i)break;x.setDate(x.getDate()-1)}return n}
+function renderTasks(){let list=d.tasks.map((t,i)=>`<div class="listrow"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><div class="grow"><span style="${t.done?'text-decoration:line-through;opacity:.5':''}">${esc(t.name)}</span><div class="muted">${esc(t.category)}</div></div><button class="pill" data-del-task="${i}">×</button></div>`).join('')||'<p class="muted">Your list is waiting for its first task 🌷</p>';$('taskList').innerHTML=list;$('topTasks').innerHTML=list}
+function renderHabits(){let n=d.habits.filter(h=>checks()[h]).length;$('habitList').innerHTML=d.habits.map((h,i)=>`<div class="listrow"><input type="checkbox" data-habit="${i}" ${checks()[h]?'checked':''}><span class="grow">${esc(h)}</span><button class="pill" data-del-habit="${i}">×</button></div>`).join('');$('habitProgress').style.width=(100*n/Math.max(1,d.habits.length))+'%'}
+function renderSchedule(){let arr=d.schedule.slice().sort((a,b)=>a.time.localeCompare(b.time));let out=arr.map((s,i)=>`<div class="listrow"><span class="pill">${esc(s.time)}</span><span class="grow">${esc(s.name)}</span><button class="pill" data-del-event="${i}">×</button></div>`).join('')||'<p class="muted">Nothing planned yet.</p>';$('todaySchedule').innerHTML=out;$('plannerEvents').innerHTML=out}
+function renderWater(){let n=d.water[day]||0;$('statWater').textContent=n+'/8';$('waterBig').textContent=n+' / 8 glasses';$('waterDots').innerHTML=Array.from({length:8},(_,i)=>`<span style="font-size:22px">${i<n?'💧':'🫧'}</span>`).join('')}
+function render(){let t=d.tasks.filter(x=>x.done).length,h=d.habits.filter(x=>checks()[x]).length,p=Math.round(100*(t+h)/Math.max(1,d.tasks.length+d.habits.length));$('statTasks').textContent=t+'/'+d.tasks.length;$('statHabits').textContent=h+'/'+d.habits.length;$('statStreak').textContent=streak()+' 🔥';$('taskProgress').style.width=p+'%';renderTasks();renderHabits();renderSchedule();renderWater();$('sessions').textContent=d.sessions[day]||0;$('weekTasks').textContent=t;$('weekHabits').textContent=h;$('weekSessions').textContent=d.sessions[day]||0;$('plannerNotes').value=d.plannerNotes;$('studyNotes').value=d.studyNotes;renderNotebooks();renderCalendar();renderWeekly()}
+$('addTask').onclick=()=>{let v=$('newTask').value.trim();if(!v)return;d.tasks.push({name:v,category:$('taskType').value,done:false});$('newTask').value='';save();render()};$('newTask').onkeydown=e=>{if(e.key==='Enter')$('addTask').click()};
+$('taskList').onchange=e=>{if(e.target.dataset.task!==undefined){d.tasks[+e.target.dataset.task].done=e.target.checked;if(e.target.checked){d.taskDays=d.taskDays||{};d.taskDays[day]=true}save();render()}};
+$('taskList').onclick=e=>{let b=e.target.closest('[data-del-task]');if(b){d.tasks.splice(+b.dataset.delTask,1);save();render()}};
+$('topTasks').onchange=$('taskList').onchange;$('topTasks').onclick=$('taskList').onclick;
+$('addHabit').onclick=()=>{let v=$('newHabit').value.trim();if(v&&!d.habits.includes(v)){d.habits.push(v);$('newHabit').value='';save();render()}};$('newHabit').onkeydown=e=>{if(e.key==='Enter')$('addHabit').click()};
+$('habitList').onchange=e=>{if(e.target.dataset.habit!==undefined){checks()[d.habits[+e.target.dataset.habit]]=e.target.checked;save();render()}};$('habitList').onclick=e=>{let b=e.target.closest('[data-del-habit]');if(b){d.habits.splice(+b.dataset.delHabit,1);save();render()}};
+function addSchedule(){let time=prompt('Time (e.g. 16:00)');if(!time)return;let name=prompt('What is planned?');if(name){d.schedule.push({time,name});save();render()}}
+$('addEventToday').onclick=$('addPlannerEvent').onclick=addSchedule;$('plannerEvents').onclick=e=>{let b=e.target.closest('[data-del-event]');if(b){d.schedule.splice(+b.dataset.delEvent,1);save();render()}};
+$('waterPlus').onclick=()=>{d.water[day]=Math.min(8,(d.water[day]||0)+1);save();renderWater()};$('waterReset').onclick=()=>{d.water[day]=0;save();renderWater()};
+$('moodChoices').onclick=e=>{let b=e.target.closest('button');if(b){d.moods[day]=b.textContent;$('moodSaved').textContent='Today you feel: '+b.textContent;save()}};if(d.moods[day])$('moodSaved').textContent='Today you feel: '+d.moods[day];
+$('savePlannerNotes').onclick=()=>{d.plannerNotes=$('plannerNotes').value;save();alert('Planner notes saved ♡')};
+function renderNotebooks(){$('notebookList').innerHTML=d.notebooks.map(n=>`<div class="listrow"><button class="grow" style="border:0;background:transparent;text-align:left" data-notebook="${esc(n)}">${n===d.selectedNotebook?'💗':'📁'} ${esc(n)}</button></div>`).join('');$('savedNotes').innerHTML=d.notes.map((n,i)=>`<div class="listrow"><button class="grow" style="border:0;background:transparent;text-align:left" data-open-note="${i}"><b>${esc(n.title||'Untitled note')}</b><div class="muted">${esc(n.book)} · ${esc(n.date)}</div></button><button class="pill" data-delete-note="${i}">×</button></div>`).join('')||'<p class="muted">Your saved notes will appear here.</p>'}
+$('addNotebook').onclick=()=>{let v=$('newNotebook').value.trim();if(v&&!d.notebooks.includes(v)){d.notebooks.push(v);$('newNotebook').value='';save();renderNotebooks()}};$('notebookList').onclick=e=>{let b=e.target.closest('[data-notebook]');if(b){d.selectedNotebook=b.dataset.notebook;renderNotebooks()}};
+rootEditorSetup();
+function rootEditorSetup(){document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);$('editor').focus()});$('fontChoice').onchange=()=>{$('editor').style.fontFamily=$('fontChoice').value};$('fontColor').oninput=()=>{document.execCommand('foreColor',false,$('fontColor').value);$('editor').focus()};document.querySelectorAll('[data-sticker]').forEach(b=>b.onclick=()=>{ $('editor').focus();document.execCommand('insertText',false,b.dataset.sticker+' ')})}
+$('saveNote').onclick=()=>{let title=$('noteTitle').value.trim()||'Untitled note',content=$('editor').innerHTML;if(editingNote===null)d.notes.unshift({title,content,book:d.selectedNotebook,date:day});else Object.assign(d.notes[editingNote],{title,content,book:d.selectedNotebook,date:day});editingNote=null;$('noteTitle').value='';$('editor').innerHTML='';save();renderNotebooks();alert('Note saved ♡')};
+$('newNote').onclick=()=>{editingNote=null;$('noteTitle').value='';$('editor').innerHTML='';$('noteHeading').textContent='New note ✍️'};
+$('savedNotes').onclick=e=>{let o=e.target.closest('[data-open-note]'),del=e.target.closest('[data-delete-note]');if(o){editingNote=+o.dataset.openNote;let n=d.notes[editingNote];$('noteTitle').value=n.title;$('editor').innerHTML=n.content;$('noteHeading').textContent='Edit note ✍️';switchPage('notes')}if(del){d.notes.splice(+del.dataset.deleteNote,1);save();renderNotebooks()}};
+function renderCalendar(){let y=monthDate.getFullYear(),m=monthDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=monthDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});$('calendarGrid').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="dayname">${x}</div>`).join('')+Array(first).fill('<div style="background:transparent;border:0"></div>').join('')+Array.from({length:days},(_,i)=>{let k=new Date(y,m,i+1).toLocaleDateString('en-CA');return `<div class="${k===day?'today':''} ${d.events[k]?'has-event':''}" data-date="${k}">${i+1}</div>`}).join('');$('calendarEvents').innerHTML=`<b>${new Date(selectedDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</b>`+(d.events[selectedDate]||[]).map((x,i)=>`<div class="listrow"><span class="pill">${esc(x.time||'All day')}</span><span class="grow">${esc(x.title)}</span><button class="pill" data-event-del="${i}">×</button></div>`).join('')||'<p class="muted">No events for this date yet.</p>'}
+$('calendarGrid').onclick=e=>{let b=e.target.closest('[data-date]');if(b){selectedDate=b.dataset.date;renderCalendar()}};$('prevMonth').onclick=()=>{monthDate.setMonth(monthDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{monthDate.setMonth(monthDate.getMonth()+1);renderCalendar()};
+function addCalendarEvent(){let title=prompt('Event name');if(!title)return;let time=prompt('Time (e.g. 10:00) or leave blank');d.events[selectedDate]=d.events[selectedDate]||[];d.events[selectedDate].push({title,time:time||'All day'});save();renderCalendar()}
+$('addCalendarEvent').onclick=addCalendarEvent;$('calendarEvents').onclick=e=>{let b=e.target.closest('[data-event-del]');if(b){d.events[selectedDate].splice(+b.dataset.eventDel,1);save();renderCalendar()}};
+let total=1500,left=1500,running=false,interval;function showTimer(){$('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}function stop(){running=false;clearInterval(interval);$('timerToggle').textContent='▶ Start'}
+$('timerToggle').onclick=()=>{if(running){stop();return}running=true;$('timerToggle').textContent='Ⅱ Pause';interval=setInterval(()=>{left--;showTimer();if(left<=0){stop();if(total===1500){d.sessions[day]=(d.sessions[day]||0)+1;save();render()}alert('Session complete! Take a little break 🌸')}},1000)};
+$('timerReset').onclick=()=>{stop();left=total;showTimer()};document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{stop();total=+b.dataset.min*60;left=total;showTimer()});$('saveStudy').onclick=()=>{d.studyNotes=$('studyNotes').value;save();alert('Study notes saved!')};
+function renderWeekly(){let a=[];for(let i=6;i>=0;i--){let x=new Date();x.setDate(x.getDate()-i);let k=x.toLocaleDateString('en-CA'),n=Object.values(d.checks[k]||{}).filter(Boolean).length+(d.taskDays&&d.taskDays[k]?1:0);a.push({label:x.toLocaleDateString(undefined,{weekday:'short'}),n})}let max=Math.max(1,...a.map(x=>x.n));$('weeklyChart').innerHTML=a.map(x=>`<div style="flex:1;text-align:center"><small>${x.n}</small><div style="height:${Math.max(5,x.n/max*105)}px;background:#e5bfd0;border-radius:8px 8px 0 0;margin-top:5px"></div><small class="muted">${x.label}</small></div>`).join('')}
+$('quickAdd').onclick=()=>{let v=prompt('What would you like to add?');if(v){d.tasks.push({name:v,category:'Personal',done:false});save();render();switchPage('tasks')}};
+$('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.href=u;a.download='my-routine-backup.json';a.click();URL.revokeObjectURL(u)};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();showTimer();
+})();
+</script></body></html>
