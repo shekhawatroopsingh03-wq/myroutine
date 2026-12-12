@@ -85,8 +85,61 @@ input,textarea,select{background:#fff;border:1px solid #ebdfe8;border-radius:10p
   <div class="hero"><h1>My notebooks 📔</h1><p>A cosy corner for thoughts, ideas and memories.</p></div>
   <div class="grid two" style="margin-top:14px">
    <div class="card"><h3>Notebooks</h3><div id="notebookList"></div><div class="form"><input id="newNotebook" placeholder="New notebook name"><button class="btn primary" id="addNotebook">＋</button></div></div>
-   <div class="card"><h3 id="noteHeading">New note ✍️</h3><input id="noteTitle" placeholder="Give your note a title" style="width:100%;margin-bottom:8px"><div class="toolbar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="insertUnorderedList">• List</button><select id="fontChoice"><option value="Trebuchet MS">Cute sans</option><option value="Georgia">Serif</option><option value="cursive">Handwritten</option><option value="Arial">Simple</option></select><input type="color" id="fontColor" value="#51465a" title="Font colour" style="width:42px;padding:3px"></div><div class="note-paper"><div id="editor" contenteditable="true"></div></div><div class="stickers"><button data-sticker="🌷">🌷</button><button data-sticker="🦋">🦋</button><button data-sticker="✨">✨</button><button data-sticker="🧸">🧸</button><button data-sticker="💗">💗</button><button data-sticker="☁️">☁️</button></div><button class="btn primary" id="saveNote" style="margin-top:10px">Save note</button><button class="btn ghost" id="newNote" style="margin-top:10px">New note</button></div>
-  </div>
+   <div class="card"><h3 id="noteHeading">New note ✍️</h3><input id="noteTitle" placeholder="Give your note a title" style="width:100%;margin-bottom:8px"><div class="toolbar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="insertUnorderedList">• List</button><select id="fontChoice"><option value="Trebuchet MS">Cute sans</option><option value="Georgia">Serif</option><option value="cursive">Handwritten</option><option value="Arial">Simple</option></select><input type="color" id="fontColor" value="#51465a" title="Font colour" style="width:42px;padding:3px"></div><div class="note-paper"><div id="editor" contenteditable="true"></div></div>
+<!-- More journal stickers -->
+<div class="stickers">
+<button data-sticker="🎀">🎀</button>
+<button data-sticker="🦋">🦋</button>
+<button data-sticker="🌸">🌸</button>
+<button data-sticker="🌷">🌷</button>
+<button data-sticker="🌻">🌻</button>
+<button data-sticker="🌹">🌹</button>
+<button data-sticker="🌼">🌼</button>
+<button data-sticker="🪷">🪷</button>
+<button data-sticker="🍀">🍀</button>
+<button data-sticker="🍓">🍓</button>
+<button data-sticker="🍒">🍒</button>
+<button data-sticker="🧸">🧸</button>
+<button data-sticker="🐰">🐰</button>
+<button data-sticker="🐻">🐻</button>
+<button data-sticker="🐱">🐱</button>
+<button data-sticker="🐥">🐥</button>
+<button data-sticker="🦢">🦢</button>
+<button data-sticker="💗">💗</button>
+<button data-sticker="💖">💖</button>
+<button data-sticker="💕">💕</button>
+<button data-sticker="💞">💞</button>
+<button data-sticker="💘">💘</button>
+<button data-sticker="🤍">🤍</button>
+<button data-sticker="🩷">🩷</button>
+<button data-sticker="✨">✨</button>
+<button data-sticker="⭐">⭐</button>
+<button data-sticker="🌙">🌙</button>
+<button data-sticker="☁️">☁️</button>
+<button data-sticker="🌈">🌈</button>
+<button data-sticker="🪄">🪄</button>
+<button data-sticker="🪞">🪞</button>
+<button data-sticker="🕯️">🕯️</button>
+<button data-sticker="🎧">🎧</button>
+<button data-sticker="📚">📚</button>
+<button data-sticker="📖">📖</button>
+<button data-sticker="✏️">✏️</button>
+<button data-sticker="🖊️">🖊️</button>
+<button data-sticker="📝">📝</button>
+<button data-sticker="💌">💌</button>
+<button data-sticker="🎀">🎀</button>
+<button data-sticker="🧁">🧁</button>
+<button data-sticker="🍰">🍰</button>
+<button data-sticker="🧋">🧋</button>
+<button data-sticker="☕">☕</button>
+<button data-sticker="🍵">🍵</button>
+<button data-sticker="🎀✨">🎀✨</button>
+<button data-sticker="♡">♡</button>
+<button data-sticker="୨୧">୨୧</button>
+<button data-sticker="꒰ঌ♡໒꒱">꒰ঌ♡໒꒱</button>
+</div>
+<button class="btn primary" id="saveNote" style="margin-top:10px">Save note</button>
+<button class="btn ghost" id="newNote" style="margin-top:10px">New note</button>
   <div class="section-title"><h2>Saved notes</h2></div><div class="card" id="savedNotes"></div>
  </section>
  <section class="page" id="page-calendar">
@@ -116,7 +169,23 @@ let hr=new Date().getHours();$('greeting').textContent=(hr<12?'Good morning':hr<
 function streak(){let n=0,x=new Date();for(let i=0;i<366;i++){let k=x.toLocaleDateString('en-CA');if(Object.values(d.checks[k]||{}).some(Boolean)||(d.taskDays&&d.taskDays[k]))n++;else if(i)break;x.setDate(x.getDate()-1)}return n}
 function renderTasks(){let list=d.tasks.map((t,i)=>`<div class="listrow"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><div class="grow"><span style="${t.done?'text-decoration:line-through;opacity:.5':''}">${esc(t.name)}</span><div class="muted">${esc(t.category)}</div></div><button class="pill" data-del-task="${i}">×</button></div>`).join('')||'<p class="muted">Your list is waiting for its first task 🌷</p>';$('taskList').innerHTML=list;$('topTasks').innerHTML=list}
 function renderHabits(){let n=d.habits.filter(h=>checks()[h]).length;$('habitList').innerHTML=d.habits.map((h,i)=>`<div class="listrow"><input type="checkbox" data-habit="${i}" ${checks()[h]?'checked':''}><span class="grow">${esc(h)}</span><button class="pill" data-del-habit="${i}">×</button></div>`).join('');$('habitProgress').style.width=(100*n/Math.max(1,d.habits.length))+'%'}
-function renderSchedule(){let arr=d.schedule.slice().sort((a,b)=>a.time.localeCompare(b.time));let out=arr.map((s,i)=>`<div class="listrow"><span class="pill">${esc(s.time)}</span><span class="grow">${esc(s.name)}</span><button class="pill" data-del-event="${i}">×</button></div>`).join('')||'<p class="muted">Nothing planned yet.</p>';$('todaySchedule').innerHTML=out;$('plannerEvents').innerHTML=out}
+ function renderSchedule(){
+  let arr=d.schedule
+    .map((s,i)=>({...s,_index:i}))
+    .sort((a,b)=>a.time.localeCompare(b.time));
+
+  let out=arr.map(s=>`
+    <div class="listrow">
+      <span class="pill">${esc(s.time)}</span>
+      <span class="grow">${esc(s.name)}</span>
+      <button class="pill" data-del-event="${s._index}">×</button>
+    </div>
+  `).join('') || '<p class="muted">Nothing planned yet. 🌷</p>';
+
+  $('todaySchedule').innerHTML=out;
+  $('plannerEvents').innerHTML=out;
+}
+
 function renderWater(){let n=d.water[day]||0;$('statWater').textContent=n+'/8';$('waterBig').textContent=n+' / 8 glasses';$('waterDots').innerHTML=Array.from({length:8},(_,i)=>`<span style="font-size:22px">${i<n?'💧':'🫧'}</span>`).join('')}
 function render(){let t=d.tasks.filter(x=>x.done).length,h=d.habits.filter(x=>checks()[x]).length,p=Math.round(100*(t+h)/Math.max(1,d.tasks.length+d.habits.length));$('statTasks').textContent=t+'/'+d.tasks.length;$('statHabits').textContent=h+'/'+d.habits.length;$('statStreak').textContent=streak()+' 🔥';$('taskProgress').style.width=p+'%';renderTasks();renderHabits();renderSchedule();renderWater();$('sessions').textContent=d.sessions[day]||0;$('weekTasks').textContent=t;$('weekHabits').textContent=h;$('weekSessions').textContent=d.sessions[day]||0;$('plannerNotes').value=d.plannerNotes;$('studyNotes').value=d.studyNotes;renderNotebooks();renderCalendar();renderWeekly()}
 $('addTask').onclick=()=>{let v=$('newTask').value.trim();if(!v)return;d.tasks.push({name:v,category:$('taskType').value,done:false});$('newTask').value='';save();render()};$('newTask').onkeydown=e=>{if(e.key==='Enter')$('addTask').click()};
@@ -149,5 +218,12 @@ $('quickAdd').onclick=()=>{let v=prompt('What would you like to add?');if(v){d.t
 $('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.href=u;a.download='my-routine-backup.json';a.click();URL.revokeObjectURL(u)};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();showTimer();
+ document.addEventListener('click',e=>{
+  let b=e.target.closest('[data-del-event]');
+  if(!b)return;
+  d.schedule.splice(+b.dataset.delEvent,1);
+  save();
+  render();
+});
 })();
 </script></body></html>
